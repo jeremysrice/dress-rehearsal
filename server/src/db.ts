@@ -1,5 +1,6 @@
 import { Pool } from "pg";
 import { databaseUrl } from "./config.js";
+import { errorMessage, log } from "./log.js";
 
 const url = new URL(databaseUrl);
 
@@ -21,5 +22,5 @@ export const pool = new Pool({
 
 // Without this listener, a dropped idle connection would crash the server.
 pool.on("error", (error) => {
-  console.error("Idle database connection failed:", error);
+  log.error("db_idle_connection_failed", { error: errorMessage(error) });
 });

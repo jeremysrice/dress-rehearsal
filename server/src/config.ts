@@ -13,3 +13,17 @@ export const databaseUrl = requireEnv("DATABASE_URL");
 export const clientOrigin = new URL(requireEnv("CLIENT_URL")).origin;
 
 export const port = Number(process.env.PORT) || 3001;
+
+const logLevels = ["debug", "info", "warn", "error"] as const;
+export type LogLevel = (typeof logLevels)[number];
+
+function readLogLevel(): LogLevel {
+  const value = process.env.LOG_LEVEL ?? "info";
+  const level = logLevels.find((name) => name === value);
+  if (!level) {
+    throw new Error(`LOG_LEVEL must be one of: ${logLevels.join(", ")}`);
+  }
+  return level;
+}
+
+export const logLevel = readLogLevel();
