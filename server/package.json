@@ -9,9 +9,11 @@
   "scripts": {
     "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "chroma": "node -e \"require('chromadb-js-bindings-win32-x64-msvc').cli(['chroma','run','--path','./chroma-data'])\""
   },
   "dependencies": {
+    "chromadb": "^3.5.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "pg": "^8.23.1",
