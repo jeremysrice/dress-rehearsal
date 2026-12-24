@@ -11,7 +11,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "chroma": "node -e \"require('chromadb-js-bindings-win32-x64-msvc').cli(['chroma','run','--path','./chroma-data'])\"",
-    "ingest": "tsx scripts/ingest.ts"
+    "ingest": "tsx scripts/ingest.ts",
+    "search": "tsx scripts/search.ts"
   },
   "dependencies": {
     "@chroma-core/default-embed": "^0.1.9",
