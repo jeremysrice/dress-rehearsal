@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SearchBox } from "./SearchBox";
 
 type Health = {
   server: string;
@@ -34,6 +35,7 @@ export function App() {
     <main>
       <h1>Dress Rehearsal</h1>
       <p role="status">{status}</p>
+      <SearchBox />
     </main>
   );
 }
